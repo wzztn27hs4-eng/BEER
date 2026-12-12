@@ -843,7 +843,8 @@ function showPage(id){
 }
 
 function renderCatalog(filter='all'){
- const query=document.getElementById('searchInput').value.toLowerCase();
+ const searchInput = document.getElementById('searchInput');
+const query = searchInput ? searchInput.value.toLowerCase() : '';
  const filtered=items.filter(item=>{
   const matchFilter=filter==='all'||item.type===filter||item.category.toLowerCase().includes(filter);
   const matchQuery=(item.name+' '+item.origin+' '+item.description).toLowerCase().includes(query);
