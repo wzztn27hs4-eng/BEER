@@ -1,0 +1,1093 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17130f">
+<title>BEER — The Art of Beer</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #17130f;
+  --glass: rgba(255,255,255,.075);
+  --glass-border: rgba(255,255,255,.13);
+  --text: #f8f2e9;
+  --muted: #a99e91;
+  --gold: #e9a94f;
+  --orange: #bd7133;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(166,91,32,.24), transparent 38%),
+    radial-gradient(ellipse at 90% 80%, rgba(105,65,28,.2), transparent 40%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+  opacity: .13;
+  z-index: 10;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.app {
+  width: min(1200px, 100%);
+  margin: auto;
+  padding: 25px 28px 110px;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(25px) saturate(150%);
+  -webkit-backdrop-filter: blur(25px) saturate(150%);
+  box-shadow: 0 12px 40px rgba(0,0,0,.18),
+              inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 65px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-label {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#e9bd76,#9c5624);
+  color: #24170d;
+  font-weight: 800;
+}
+
+.page {
+  display: none;
+  animation: appear .45s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.hero {
+  min-height: 390px;
+  padding: 50px;
+  border-radius: 32px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg,rgba(24,17,11,.95),rgba(24,17,11,.45)),
+    url('https://images.unsplash.com/photo-1518099074172-2e47ee6cfdc5?auto=format&fit=crop&w=1600&q=85') center/cover;
+}
+
+.hero::after {
+  content: "BEER";
+  position: absolute;
+  right: -15px;
+  bottom: -65px;
+  font-size: clamp(100px,20vw,230px);
+  font-weight: 800;
+  letter-spacing: -15px;
+  color: rgba(255,255,255,.055);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 570px;
+}
+
+.hero h1 {
+  font-size: clamp(48px,8vw,82px);
+  line-height: .98;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  max-width: 420px;
+  color: #d1c5b7;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.primary-btn {
+  margin-top: 30px;
+  padding: 14px 23px;
+  border: 0;
+  border-radius: 30px;
+  background: linear-gradient(135deg,#f0c47e,#c17a36);
+  color: #25180d;
+  font-weight: 800;
+  transition: .25s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(224,158,76,.25);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin: 55px 0 22px;
+}
+
+.section-heading h2 {
+  font-size: 31px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.card {
+  border-radius: 24px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(233,169,79,.4);
+}
+
+.card-image {
+  height: 170px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent,rgba(0,0,0,.5));
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-body h3 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.card-body p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: rgba(233,169,79,.13);
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.info-strip {
+  margin-top: 25px;
+  padding: 27px;
+  border-radius: 23px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.info-item strong {
+  display: block;
+  font-family: 'Playfair Display',serif;
+  font-size: 29px;
+  color: var(--gold);
+}
+
+.info-item span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* MAPPA */
+
+.page-title {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.page-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.5fr .8fr;
+  gap: 20px;
+}
+
+.map-panel {
+  min-height: 420px;
+  border-radius: 27px;
+  padding: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center,rgba(173,112,51,.16),transparent 70%),
+    rgba(255,255,255,.045);
+}
+
+.map-panel svg {
+  width: 100%;
+  height: 100%;
+  min-height: 370px;
+}
+
+.map-region {
+  fill: rgba(226,177,111,.10);
+  stroke: rgba(226,177,111,.42);
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.map-region:hover,
+.map-region.selected {
+  fill: rgba(233,169,79,.4);
+  stroke: var(--gold);
+}
+
+.map-dot {
+  fill: var(--gold);
+  stroke: #fff0d4;
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.map-side {
+  padding: 27px;
+  border-radius: 27px;
+}
+
+.map-side h2 {
+  font-size: 29px;
+  margin-bottom: 15px;
+}
+
+.map-side p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.region-list {
+  margin-top: 25px;
+  display: grid;
+  gap: 10px;
+}
+
+.region-button {
+  text-align: left;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 13px;
+  background: rgba(255,255,255,.04);
+  font-size: 12px;
+  transition: .2s;
+}
+
+.region-button:hover,
+.region-button.selected {
+  background: rgba(233,169,79,.14);
+  border-color: rgba(233,169,79,.5);
+}
+
+/* ESPLORA */
+
+.search-box {
+  width: 100%;
+  padding: 16px 19px;
+  border-radius: 18px;
+  outline: none;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,.06);
+  color: white;
+  font: inherit;
+  margin-bottom: 20px;
+}
+
+.search-box::placeholder {
+  color: #8d8174;
+}
+
+.filter-row {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter {
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  padding: 9px 16px;
+  background: rgba(255,255,255,.04);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.filter.active {
+  background: var(--gold);
+  color: #24180e;
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.style-card {
+  padding: 23px;
+  border-radius: 22px;
+}
+
+.style-card .symbol {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.style-card h3 {
+  font-size: 24px;
+  margin-bottom: 9px;
+}
+
+.style-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.style-card small {
+  display: block;
+  color: var(--gold);
+  margin-top: 15px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* PROFILO */
+
+.profile-hero {
+  padding: 35px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.profile-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  color: #28190c;
+  background: linear-gradient(135deg,#f1c57e,#a95d26);
+}
+
+.profile-hero h2 {
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+.profile-hero p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.profile-box {
+  padding: 27px;
+  border-radius: 24px;
+  margin-bottom: 18px;
+}
+
+.profile-box h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.favorite-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  font-size: 13px;
+}
+
+.favorite-item:last-child {
+  border: 0;
+}
+
+.remove-fav {
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+/* NAVIGAZIONE */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 20;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 30px;
+  background: rgba(37,30,23,.78);
+  border: 1px solid rgba(255,255,255,.17);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  box-shadow: 0 10px 40px rgba(0,0,0,.4);
+}
+
+.nav-btn {
+  border: 0;
+  background: transparent;
+  color: #a99e91;
+  padding: 12px 19px;
+  border-radius: 25px;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.nav-btn.active {
+  background: rgba(233,169,79,.2);
+  color: var(--gold);
+}
+
+footer {
+  text-align: center;
+  margin-top: 60px;
+  color: #766c60;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+  .app { padding: 20px 17px 110px; }
+  header { margin-bottom: 35px; }
+  .header-label { display: none; }
+  .hero { padding: 30px; min-height: 390px; }
+  .cards,.style-grid { grid-template-columns: repeat(2,1fr); }
+  .map-layout { grid-template-columns: 1fr; }
+  .map-panel { min-height: 300px; }
+  .map-panel svg { min-height: 280px; }
+}
+
+@media(max-width:520px) {
+  .cards,.style-grid { grid-template-columns: 1fr; }
+  .hero { min-height: 390px; }
+  .hero h1 { font-size: 57px; }
+  .info-strip { padding: 20px 12px; }
+  .info-item strong { font-size: 22px; }
+  .info-item span { font-size: 9px; }
+  .nav-btn { padding: 12px 14px; }
+  .profile-hero { padding: 23px; }
+  .page-title { font-size: 39px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">BE<span>E</span>R.</div>
+  <div class="header-right">
+    <span class="header-label">The art of beer</span>
+    <div class="avatar">B</div>
+  </div>
+</header>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">A world of culture</div>
+      <h1>THE ART<br>OF <span>BEER.</span></h1>
+      <p>
+        Un viaggio attraverso la storia, le tradizioni,
+        le culture e i luoghi che hanno reso la birra
+        uno dei simboli più riconoscibili della civiltà.
+      </p>
+      <button class="primary-btn" onclick="showPage('explore')">
+        Scopri il mondo →
+      </button>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">Discover</div>
+      <h2>Un patrimonio da esplorare</h2>
+    </div>
+    <p>01 — 03</p>
+  </div>
+
+  <div class="cards">
+
+    <article class="card glass">
+      <div class="card-image"
+      style="background-image:url('https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=900&q=85')"></div>
+      <div class="card-body">
+        <h3>Le tradizioni</h3>
+        <p>Dalle antiche civiltà mesopotamiche alle grandi culture europee.</p>
+        <span class="tag">Storia</span>
+      </div>
+    </article>
+
+    <article class="card glass">
+      <div class="card-image"
+      style="background-image:url('https://images.unsplash.com/photo-1513189737559-09e2c7a6e5e5?auto=format&fit=crop&w=900&q=85')"></div>
+      <div class="card-body">
+        <h3>Le tipologie</h3>
+        <p>Un universo di stili, tecniche, ingredienti e identità territoriali.</p>
+        <span class="tag">Cultura</span>
+      </div>
+    </article>
+
+    <article class="card glass">
+      <div class="card-image"
+      style="background-image:url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=85')"></div>
+      <div class="card-body">
+        <h3>I territori</h3>
+        <p>Le città e le regioni che hanno costruito una tradizione secolare.</p>
+        <span class="tag">Geografia</span>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">The numbers</div>
+      <h2>Una storia millenaria</h2>
+    </div>
+  </div>
+
+  <div class="info-strip glass">
+    <div class="info-item">
+      <strong>5.000+</strong>
+      <span>Anni di storia documentata</span>
+    </div>
+    <div class="info-item">
+      <strong>100+</strong>
+      <span>Tradizioni regionali</span>
+    </div>
+    <div class="info-item">
+      <strong>∞</strong>
+      <span>Espressioni culturali</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- MAPPA -->
+
+<section class="page" id="map">
+
+  <div class="eyebrow">Explore the world</div>
+  <h1 class="page-title">The Beer Map.</h1>
+  <p class="page-description">
+    Un atlante culturale delle principali tradizioni birrarie.
+    Seleziona un territorio sulla mappa per scoprirne la storia.
+  </p>
+
+  <div class="map-layout">
+
+    <div class="map-panel glass">
+      <svg viewBox="0 0 650 410" xmlns="http://www.w3.org/2000/svg">
+
+        <path class="map-region" id="region-ireland"
+        d="M170 100 L190 75 L215 85 L220 115 L200 145 L180 140 L160 120 Z"
+        onclick="selectRegion('ireland')"/>
+
+        <path class="map-region" id="region-uk"
+        d="M230 65 L250 55 L265 80 L255 110 L270 135 L250 150 L230 125 L240 100 Z"
+        onclick="selectRegion('uk')"/>
+
+        <path class="map-region" id="region-germany"
+        d="M300 100 L340 85 L365 105 L355 155 L330 170 L305 145 Z"
+        onclick="selectRegion('germany')"/>
+
+        <path class="map-region" id="region-belgium"
+        d="M270 145 L295 135 L305 155 L290 170 L270 165 Z"
+        onclick="selectRegion('belgium')"/>
+
+        <path class="map-region" id="region-czech"
+        d="M365 150 L400 140 L420 155 L400 175 L370 170 Z"
+        onclick="selectRegion('czech')"/>
+
+        <path class="map-region" id="region-italy"
+        d="M350 180 L375 185 L390 215 L410 245 L395 260 L375 235 L360 210 L340 195 Z"
+        onclick="selectRegion('italy')"/>
+
+        <path class="map-region" id="region-japan"
+        d="M535 165 L555 145 L570 170 L560 205 L545 225 L535 195 Z"
+        onclick="selectRegion('japan')"/>
+
+        <circle class="map-dot" cx="190" cy="110" r="5"/>
+        <circle class="map-dot" cx="250" cy="100" r="5"/>
+        <circle class="map-dot" cx="330" cy="125" r="5"/>
+        <circle class="map-dot" cx="285" cy="150" r="5"/>
+        <circle class="map-dot" cx="390" cy="155" r="5"/>
+        <circle class="map-dot" cx="375" cy="215" r="5"/>
+        <circle class="map-dot" cx="550" cy="185" r="5"/>
+
+        <g fill="#a99e91" font-size="10" font-family="DM Sans">
+          <text x="155" y="55">IRELAND</text>
+          <text x="225" y="35">UK</text>
+          <text x="310" y="65">GERMANY</text>
+          <text x="245" y="190">BELGIUM</text>
+          <text x="385" y="130">CZECHIA</text>
+          <text x="390" y="285">ITALY</text>
+          <text x="540" y="250">JAPAN</text>
+        </g>
+
+        <text x="325" y="375" text-anchor="middle"
+        fill="#766c60" font-size="10" letter-spacing="3">
+          CULTURAL BEER ATLAS
+        </text>
+      </svg>
+    </div>
+
+    <div class="map-side glass">
+      <div class="eyebrow">Selected region</div>
+      <h2 id="region-title">Europa</h2>
+      <p id="region-description">
+        Seleziona uno dei territori evidenziati per scoprire
+        le sue tradizioni e il suo patrimonio storico.
+      </p>
+
+      <div class="region-list">
+        <button class="region-button" onclick="selectRegion('ireland')">🇮🇪 Irlanda</button>
+        <button class="region-button" onclick="selectRegion('uk')">🇬🇧 Regno Unito</button>
+        <button class="region-button" onclick="selectRegion('germany')">🇩🇪 Germania</button>
+        <button class="region-button" onclick="selectRegion('belgium')">🇧🇪 Belgio</button>
+        <button class="region-button" onclick="selectRegion('czech')">🇨🇿 Repubblica Ceca</button>
+        <button class="region-button" onclick="selectRegion('italy')">🇮🇹 Italia</button>
+        <button class="region-button" onclick="selectRegion('japan')">🇯🇵 Giappone</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ESPLORA -->
+
+<section class="page" id="explore">
+
+  <div class="eyebrow">The encyclopedia</div>
+  <h1 class="page-title">Discover styles.</h1>
+  <p class="page-description">
+    Una panoramica delle principali famiglie e tradizioni
+    birrarie del mondo.
+  </p>
+
+  <input class="search-box" id="search"
+  placeholder="Cerca uno stile o una tradizione..."
+  oninput="renderStyles()">
+
+  <div class="filter-row">
+    <button class="filter active" onclick="setFilter('all',this)">Tutti</button>
+    <button class="filter" onclick="setFilter('lager',this)">Lager</button>
+    <button class="filter" onclick="setFilter('ale',this)">Ale</button>
+    <button class="filter" onclick="setFilter('special',this)">Specialità</button>
+  </div>
+
+  <div class="style-grid" id="style-grid"></div>
+
+</section>
+
+<!-- PROFILO -->
+
+<section class="page" id="profile">
+
+  <div class="eyebrow">Your personal space</div>
+  <h1 class="page-title">Your profile.</h1>
+
+  <div class="profile-hero glass">
+    <div class="profile-avatar">B</div>
+    <div>
+      <h2>Beer Explorer</h2>
+      <p>Curioso del mondo, della storia e delle tradizioni.</p>
+    </div>
+  </div>
+
+  <div class="profile-box glass">
+    <div class="eyebrow">Your collection</div>
+    <h3>Luoghi salvati</h3>
+    <div id="favorites-list">
+      <p style="color:var(--muted);font-size:13px">
+        Non hai ancora salvato nessun luogo.
+        Esplora la mappa per iniziare.
+      </p>
+    </div>
+  </div>
+
+  <div class="profile-box glass">
+    <div class="eyebrow">About the project</div>
+    <h3>BEER.</h3>
+    <p style="color:var(--muted);font-size:13px;line-height:1.8">
+      BEER è un progetto dedicato alla scoperta del patrimonio
+      storico, geografico e culturale legato alla birra.
+      Un atlante digitale per esplorare luoghi, tradizioni
+      e stili attraverso un'unica esperienza.
+    </p>
+  </div>
+
+</section>
+
+<footer>
+  BEER — THE ART OF BEER · CULTURAL ATLAS
+</footer>
+
+</div>
+
+<!-- BOTTOM NAV -->
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showPage('home',this)">⌂ Home</button>
+  <button class="nav-btn" onclick="showPage('map',this)">◎ Mappa</button>
+  <button class="nav-btn" onclick="showPage('explore',this)">◈ Esplora</button>
+  <button class="nav-btn" onclick="showPage('profile',this)">◉ Profilo</button>
+</nav>
+
+<script>
+const styles = [
+  {
+    name:"Pilsner",
+    category:"lager",
+    symbol:"✦",
+    origin:"Repubblica Ceca",
+    description:"Nata a Plzeň nel XIX secolo, ha contribuito a definire il modello della lager chiara moderna."
+  },
+  {
+    name:"Helles",
+    category:"lager",
+    symbol:"✧",
+    origin:"Monaco, Germania",
+    description:"Tradizione bavarese caratterizzata da una storia profondamente legata alla cultura di Monaco."
+  },
+  {
+    name:"Bock",
+    category:"lager",
+    symbol:"♜",
+    origin:"Germania",
+    description:"Una famiglia storica di birre tedesche, con radici nella tradizione di Einbeck."
+  },
+  {
+    name:"Stout",
+    category:"ale",
+    symbol:"◈",
+    origin:"Irlanda e Regno Unito",
+    description:"Una famiglia di birre scure che ha avuto un ruolo importante nella storia birraria britannica e irlandese."
+  },
+  {
+    name:"Pale Ale",
+    category:"ale",
+    symbol:"✦",
+    origin:"Inghilterra",
+    description:"Una delle grandi famiglie della tradizione inglese, sviluppatasi con l'evoluzione delle tecniche produttive."
+  },
+  {
+    name:"India Pale Ale",
+    category:"ale",
+    symbol:"✧",
+    origin:"Regno Unito",
+    description:"Stile nato nel contesto dei commerci britannici con l'India durante il XVIII e XIX secolo."
+  },
+  {
+    name:"Lambic",
+    category:"special",
+    symbol:"♧",
+    origin:"Valle della Senne, Belgio",
+    description:"Tradizione belga legata alla fermentazione spontanea e a un patrimonio territoriale unico."
+  },
+  {
+    name:"Saison",
+    category:"special",
+    symbol:"♜",
+    origin:"Vallonia, Belgio",
+    description:"Tradizione rurale vallone, storicamente associata alle attività agricole stagionali."
+  },
+  {
+    name:"Weissbier",
+    category:"special",
+    symbol:"✦",
+    origin:"Baviera, Germania",
+    description:"Famiglia di birre di frumento profondamente legata alla cultura bavarese."
+  }
+];
+
+let currentFilter = "all";
+let favorites = JSON.parse(localStorage.getItem("beerFavorites") || "[]");
+
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+  if(button) {
+    button.classList.add("active");
+  } else {
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      if(b.textContent.toLowerCase().includes(id === "map" ? "mappa" : id)) {
+        b.classList.add("active");
+      }
+    });
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(id === "profile") renderFavorites();
+}
+
+function setFilter(filter,button) {
+  currentFilter = filter;
+
+  document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+
+  renderStyles();
+}
+
+function renderStyles() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  const filtered = styles.filter(s => {
+    const matchesFilter = currentFilter === "all" || s.category === currentFilter;
+    const matchesSearch = s.name.toLowerCase().includes(query) ||
+      s.origin.toLowerCase().includes(query) ||
+      s.description.toLowerCase().includes(query);
+
+    return matchesFilter && matchesSearch;
+  });
+
+  const grid = document.getElementById("style-grid");
+
+  if(filtered.length === 0) {
+    grid.innerHTML = '<p style="color:var(--muted)">Nessun risultato trovato.</p>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(s => `
+    <article class="style-card glass">
+      <div class="symbol">${s.symbol}</div>
+      <h3>${s.name}</h3>
+      <p>${s.description}</p>
+      <small>${s.origin}</small>
+      <button class="filter" style="margin-top:17px"
+      onclick="saveFavorite('${s.name}')">
+        + Salva
+      </button>
+    </article>
+  `).join("");
+}
+
+const regions = {
+  ireland: {
+    title:"Irlanda",
+    description:"La tradizione irlandese è conosciuta soprattutto per la cultura delle stout e per il ruolo storico dei pub nella vita sociale. Dublino è uno dei suoi centri simbolici."
+  },
+  uk: {
+    title:"Regno Unito",
+    description:"Inghilterra, Scozia e Galles presentano tradizioni differenti. Le ale britanniche, le porter e le pale ale hanno influenzato profondamente la storia birraria mondiale."
+  },
+  germany: {
+    title:"Germania",
+    description:"La cultura birraria tedesca è legata a una grande varietà regionale: Baviera, Franconia e altre regioni conservano tradizioni secolari e normative storiche."
+  },
+  belgium: {
+    title:"Belgio",
+    description:"Un patrimonio riconosciuto per la sua straordinaria varietà. Abbazie, tradizioni locali, fermentazioni spontanee e produzioni regionali caratterizzano la sua storia."
+  },
+  czech: {
+    title:"Repubblica Ceca",
+    description:"Plzeň è la città d'origine della Pilsner, uno degli stili più influenti della storia moderna. La cultura delle birrerie è parte importante della tradizione nazionale."
+  },
+  italy: {
+    title:"Italia",
+    description:"Accanto a una lunga tradizione agricola e gastronomica, l'Italia ha sviluppato una scena contemporanea che unisce ingredienti locali, ricerca e identità territoriali."
+  },
+  japan: {
+    title:"Giappone",
+    description:"La storia moderna della birra giapponese si è sviluppata soprattutto dal XIX secolo, intrecciandosi con l'industrializzazione e la cultura urbana."
+  }
+};
+
+function selectRegion(id) {
+  const region = regions[id];
+
+  document.getElementById("region-title").textContent = region.title;
+  document.getElementById("region-description").textContent = region.description;
+
+  document.querySelectorAll(".map-region").forEach(r => r.classList.remove("selected"));
+  document.getElementById("region-" + id).classList.add("selected");
+
+  document.querySelectorAll(".region-button").forEach(b => {
+    b.classList.remove("selected");
+    if(b.textContent.toLowerCase().includes(region.title.toLowerCase())) {
+      b.classList.add("selected");
+    }
+  });
+}
+
+function saveFavorite(name) {
+  if(!favorites.includes(name)) {
+    favorites.push(name);
+    localStorage.setItem("beerFavorites",JSON.stringify(favorites));
+  }
+
+  renderFavorites();
+}
+
+function removeFavorite(name) {
+  favorites = favorites.filter(f => f !== name);
+  localStorage.setItem("beerFavorites",JSON.stringify(favorites));
+  renderFavorites();
+}
+
+function renderFavorites() {
+  const container = document.getElementById("favorites-list");
+
+  if(favorites.length === 0) {
+    container.innerHTML = `
+      <p style="color:var(--muted);font-size:13px">
+        Non hai ancora salvato nessuno stile.
+        Esplora la sezione dedicata per iniziare.
+      </p>`;
+    return;
+  }
+
+  container.innerHTML = favorites.map(name => `
+    <div class="favorite-item">
+      <span>${name}</span>
+      <button class="remove-fav" onclick="removeFavorite('${name}')">
+        Rimuovi
+      </button>
+    </div>
+  `).join("");
+}
+
+renderStyles();
+</script>
+
+</body>
+</html>
